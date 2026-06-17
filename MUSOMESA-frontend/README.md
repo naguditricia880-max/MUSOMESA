@@ -1,6 +1,6 @@
-# LearnHub Frontend
+# MUSOMESA Frontend
 
-LearnHub frontend is a React learning project for an eLearning platform. It connects to the LearnHub Express API and demonstrates routing, authentication, protected pages, role-based dashboards, forms, API calls, loading states, and feedback messages.
+MUSOMESA frontend is a React learning project for an eLearning platform. It connects to the MUSOMESA Express API and demonstrates routing, authentication, protected pages, role-based dashboards, forms, API calls, loading states, and feedback messages.
 
 ## Tech Stack
 
@@ -119,8 +119,8 @@ Form pages keep input values in React state. On submit, they call a service func
 
 Use the sample accounts from the backend seed data:
 
-- Admin: `admin@learnhub.test`
-- Teacher: `grace.teacher@learnhub.test`
-- Student: `brian.student@learnhub.test`
+- Admin: `admin@musomesa.test`
+- Teacher: `grace.teacher@musomesa.test`
+- Student: `brian.student@musomesa.test`
 
 Password for all seeded accounts: `Password123!`

@@ -1,8 +1,8 @@
-# LearnHub Backend
+# MUSOMESA Backend
 
-LearnHub Backend is a beginner-friendly REST API for an eLearning platform. It is built with Node.js, Express, MariaDB/MySQL, JWT authentication, bcrypt password hashing, and Multer file uploads.
+MUSOMESA Backend is a beginner-friendly REST API for an eLearning platform. It is built with Node.js, Express, MariaDB/MySQL, JWT authentication, bcrypt password hashing, and Multer file uploads.
 
-This backend is one separate repository/project folder. The React frontend lives in the separate `learnhub-frontend` folder.
+This backend is one separate repository/project folder. The React frontend lives in the separate `MUSOMESA-frontend` folder.
 
 ## What This Backend Does
 
@@ -45,7 +45,7 @@ If your local MySQL root password is different, update `.env`.
 ## Folder Structure
 
 ```text
-learnhub-backend/
+MUSOMESA-backend/
   config/              Database connection setup
   controllers/         Request logic and SQL queries
   middleware/          Auth, role checks, and file upload middleware
@@ -59,7 +59,7 @@ learnhub-backend/
 
 ## First-Time Setup
 
-From inside `learnhub-backend`:
+From inside `MUSOMESA-backend`:
 
 ```bash
 npm install
@@ -78,8 +78,8 @@ PORT=5000
 DB_HOST=localhost
 DB_USER=root
 DB_PASSWORD=root
-DB_NAME=learnhub_db
-JWT_SECRET=learnhub_local_development_secret_change_before_production
+DB_NAME=musomesa_db
+JWT_SECRET=musomesa_local_development_secret_change_before_production
 JWT_EXPIRES_IN=1d
 FRONTEND_URL=http://localhost:5173
 CORS_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
@@ -87,7 +87,7 @@ CORS_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
 
 ## Create and Seed the Database
 
-Run these commands from inside `learnhub-backend`:
+Run these commands from inside `MUSOMESA-backend`:
 
 ```bash
 mysql -u root -p < database/schema.sql
@@ -100,7 +100,7 @@ When prompted for the password, enter:
 root
 ```
 
-`schema.sql` creates the `learnhub_db` database and all tables. `seed.sql` inserts sample users, categories, courses, lessons, assignments, enrollments, and submissions.
+`schema.sql` creates the `musomesa_db` database and all tables. `seed.sql` inserts sample users, categories, courses, lessons, assignments, enrollments, and submissions.
 
 ## Run the Backend
 
@@ -131,7 +131,7 @@ curl http://localhost:5000/
 Expected response:
 
 ```json
-{"message":"LearnHub API is running."}
+{"message":"MUSOMESA API is running."}
 ```
 
 ## Default Login Accounts
@@ -144,9 +144,9 @@ Password123!
 
 | Role | Email |
 | --- | --- |
-| Admin | `admin@learnhub.test` |
-| Teacher | `grace.teacher@learnhub.test` |
-| Student | `brian.student@learnhub.test` |
+| Admin | `admin@musomesa.test` |
+| Teacher | `grace.teacher@musomesa.test` |
+| Student | `brian.student@musomesa.test` |
 
 ## How to See the Data
 
@@ -155,7 +155,7 @@ Password123!
 Open the database:
 
 ```bash
-mysql -u root -p learnhub_db
+mysql -u root -p musomesa_db
 ```
 
 Enter password:
@@ -201,7 +201,7 @@ Connect with:
 Host: localhost
 User: root
 Password: root
-Database: learnhub_db
+Database: musomesa_db
 ```
 
 Then open these tables:
@@ -228,7 +228,7 @@ Login and copy the token:
 ```bash
 curl -X POST http://localhost:5000/api/auth/login \
   -H "Content-Type: application/json" \
-  -d '{"email":"admin@learnhub.test","password":"Password123!"}'
+  -d '{"email":"admin@musomesa.test","password":"Password123!"}'
 ```
 
 Use the token for protected routes:
