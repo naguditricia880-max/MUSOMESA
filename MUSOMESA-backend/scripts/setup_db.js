@@ -4,7 +4,7 @@ const mysql = require('mysql2/promise');
 
 (async () => {
   try {
-    const { DB_HOST = 'localhost', DB_USER = 'root', DB_PASSWORD = '', DB_NAME = 'learnhub_db' } = process.env;
+    const { DB_HOST = 'localhost', DB_USER = 'root', DB_PASSWORD = '', DB_NAME = 'musomesa_db' } = process.env;
 
     const conn = await mysql.createConnection({
       host: DB_HOST,

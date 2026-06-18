@@ -1,4 +1,4 @@
-USE learnhub_db;
+USE musomesa_db;
 
 -- All sample users use the password: Password123!
 -- Replace the hash only if you choose a different default password.

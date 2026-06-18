@@ -1,6 +1,6 @@
-DROP DATABASE IF EXISTS learnhub_db;
-CREATE DATABASE learnhub_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE learnhub_db;
+DROP DATABASE IF EXISTS musomesa_db;
+CREATE DATABASE musomesa_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE musomesa_db;
 
 CREATE TABLE users (
   id INT AUTO_INCREMENT PRIMARY KEY,
