@@ -5,18 +5,18 @@ USE musomesa_db;
 SET @password_hash = '$2b$10$BfToyXvaxlWouNXenDzBf.Usq8zWDvZx0xLYYtUKwT3LO.N56crXy';
 
 INSERT INTO users (id, full_name, email, phone, password, role) VALUES
-(1, 'Admin User', 'admin@learnhub.test', '+256700000001', @password_hash, 'admin'),
-(2, 'Grace Namatovu', 'grace.teacher@learnhub.test', '+256700000002', @password_hash, 'teacher'),
-(3, 'Daniel Okello', 'daniel.teacher@learnhub.test', '+256700000003', @password_hash, 'teacher'),
-(4, 'Amina Kato', 'amina.teacher@learnhub.test', '+256700000004', @password_hash, 'teacher'),
-(5, 'Brian Ssemanda', 'brian.student@learnhub.test', '+256700000005', @password_hash, 'student'),
-(6, 'Claire Atim', 'claire.student@learnhub.test', '+256700000006', @password_hash, 'student'),
-(7, 'David Mugisha', 'david.student@learnhub.test', '+256700000007', @password_hash, 'student'),
-(8, 'Esther Nakayiza', 'esther.student@learnhub.test', '+256700000008', @password_hash, 'student'),
-(9, 'Faith Namugerwa', 'faith.student@learnhub.test', '+256700000009', @password_hash, 'student'),
-(10, 'Isaac Ocen', 'isaac.student@learnhub.test', '+256700000010', @password_hash, 'student'),
-(11, 'Joan Akello', 'joan.student@learnhub.test', '+256700000011', @password_hash, 'student'),
-(12, 'Peter Waiswa', 'peter.student@learnhub.test', '+256700000012', @password_hash, 'student');
+(1, 'Admin User', 'admin@musomesa.test', '+256700000001', @password_hash, 'admin'),
+(2, 'Grace Namatovu', 'grace.teacher@musomesa.test', '+256700000002', @password_hash, 'teacher'),
+(3, 'Daniel Okello', 'daniel.teacher@musomesa.test', '+256700000003', @password_hash, 'teacher'),
+(4, 'Amina Kato', 'amina.teacher@musomesa.test', '+256700000004', @password_hash, 'teacher'),
+(5, 'Brian Ssemanda', 'brian.student@musomesa.test', '+256700000005', @password_hash, 'student'),
+(6, 'Claire Atim', 'claire.student@musomesa.test', '+256700000006', @password_hash, 'student'),
+(7, 'David Mugisha', 'david.student@musomesa.test', '+256700000007', @password_hash, 'student'),
+(8, 'Esther Nakayiza', 'esther.student@musomesa.test', '+256700000008', @password_hash, 'student'),
+(9, 'Faith Namugerwa', 'faith.student@musomesa.test', '+256700000009', @password_hash, 'student'),
+(10, 'Isaac Ocen', 'isaac.student@musomesa.test', '+256700000010', @password_hash, 'student'),
+(11, 'Joan Akello', 'joan.student@musomesa.test', '+256700000011', @password_hash, 'student'),
+(12, 'Peter Waiswa', 'peter.student@musomesa.test', '+256700000012', @password_hash, 'student');
 
 INSERT INTO course_categories (id, name, description) VALUES
 (1, 'Web Development', 'Frontend and backend web application development.'),

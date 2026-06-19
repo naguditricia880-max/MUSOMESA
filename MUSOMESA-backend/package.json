@@ -1,7 +1,7 @@
 {
-  "name": "learnhub-backend",
+  "name": "musomesa-backend",
   "version": "1.0.0",
-  "description": "LearnHub Express and MariaDB backend API",
+  "description": "Musomesa Express and MariaDB backend API",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

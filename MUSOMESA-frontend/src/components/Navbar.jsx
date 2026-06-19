@@ -19,7 +19,7 @@ export default function Navbar() {
   return (
     <nav className="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
       <div className="container">
-        <Link className="navbar-brand" to="/">LearnHub</Link>
+        <Link className="navbar-brand" to="/">Musomesa</Link>
         <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
           <span className="navbar-toggler-icon" />
         </button>

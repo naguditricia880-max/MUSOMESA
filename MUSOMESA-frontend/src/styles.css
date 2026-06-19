@@ -1,14 +1,14 @@
 :root {
-  --learnhub-blue: #2457c5;
-  --learnhub-green: #1b8a5a;
-  --learnhub-ink: #172033;
-  --learnhub-soft: #f5f7fb;
+  --musomesa-blue: #2457c5;
+  --musomesa-green: #1b8a5a;
+  --musomesa-ink: #172033;
+  --musomesa-soft: #f5f7fb;
 }
 
 body {
   margin: 0;
-  color: var(--learnhub-ink);
-  background: var(--learnhub-soft);
+  color: var(--musomesa-ink);
+  background: var(--musomesa-soft);
 }
 
 .navbar-brand {
@@ -57,7 +57,7 @@ body {
 .sidebar a.active,
 .sidebar a:hover {
   background: #eaf1ff;
-  color: var(--learnhub-blue);
+  color: var(--musomesa-blue);
 }
 
 .stat-card,
@@ -79,22 +79,22 @@ body {
 }
 
 .content-panel {
-  padding: 20px;
+  color: var(--musomesa-blue);
 }
 
 .badge-soft {
   background: #eaf7f0;
-  color: var(--learnhub-green);
+  color: var(--musomesa-green);
 }
 
 .btn-primary {
-  background: var(--learnhub-blue);
-  border-color: var(--learnhub-blue);
+  background: var(--musomesa-blue);
+  border-color: var(--musomesa-blue);
 }
 
 .btn-success {
-  background: var(--learnhub-green);
-  border-color: var(--learnhub-green);
+  background: var(--musomesa-green);
+  border-color: var(--musomesa-green);
 }
 
 .table-responsive {

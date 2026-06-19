@@ -5,7 +5,7 @@ const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
-  const [token, setToken] = useState(localStorage.getItem('learnhub_token'));
+  const [token, setToken] = useState(localStorage.getItem('musomesa_token'));
   const [loading, setLoading] = useState(true);
 
   // AuthContext keeps the logged-in user available to every component.
@@ -21,7 +21,7 @@ export function AuthProvider({ children }) {
         const response = await authService.getCurrentUser();
         setUser(response.data);
       } catch (error) {
-        localStorage.removeItem('learnhub_token');
+        localStorage.removeItem('musomesa_token');
         setToken(null);
         setUser(null);
       } finally {
@@ -34,7 +34,7 @@ export function AuthProvider({ children }) {
 
   async function login(credentials) {
     const response = await authService.login(credentials);
-    localStorage.setItem('learnhub_token', response.data.token);
+    localStorage.setItem('musomesa_token', response.data.token);
     setToken(response.data.token);
     setUser(response.data.user);
     return response.data.user;
@@ -42,14 +42,14 @@ export function AuthProvider({ children }) {
 
   async function register(data) {
     const response = await authService.register(data);
-    localStorage.setItem('learnhub_token', response.data.token);
+    localStorage.setItem('musomesa_token', response.data.token);
     setToken(response.data.token);
     setUser(response.data.user);
     return response.data.user;
   }
 
   function logout() {
-    localStorage.removeItem('learnhub_token');
+    localStorage.removeItem('musomesa_token');
     setToken(null);
     setUser(null);
   }

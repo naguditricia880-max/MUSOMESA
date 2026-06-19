@@ -20,8 +20,8 @@ export default function Home() {
         <div className="container">
           <div className="col-lg-7">
             <span className="badge text-bg-light mb-3">Student learning platform</span>
-            <h1 className="display-4 fw-bold">LearnHub</h1>
-            <p className="lead">Create courses, study lessons, submit assignments, and track progress in one clear full-stack learning project.</p>
+            <h1 className="display-4 fw-bold">Musomesa</h1>
+            <p className="lead">Create courses, study lessons, submit assignments, and track progress in one clear Musomesa learning experience.</p>
             <div className="d-flex gap-2">
               <Link className="btn btn-light" to="/courses">Browse courses</Link>
               <Link className="btn btn-outline-light" to="/register">Create account</Link>

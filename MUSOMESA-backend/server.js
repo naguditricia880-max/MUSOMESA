@@ -47,7 +47,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 app.get('/', (req, res) => {
-  res.json({ message: 'LearnHub API is running.' });
+  res.json({ message: 'Musomesa API is running.' });
 });
 
 app.use('/api/auth', authRoutes);
@@ -67,5 +67,5 @@ app.use((err, req, res, next) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`LearnHub backend running on http://localhost:${PORT}`);
+  console.log(`Musomesa backend running on http://localhost:${PORT}`);
 });
