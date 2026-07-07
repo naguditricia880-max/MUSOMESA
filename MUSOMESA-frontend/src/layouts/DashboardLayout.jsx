@@ -6,15 +6,11 @@ const links = {
   teacher: [
     ['Overview', '/teacher'],
     ['My Courses', '/teacher/courses'],
-    ['Create Course', '/teacher/courses/create'],
-    ['Create Assignment', '/teacher/assignments/create'],
-    ['Submissions', '/teacher/submissions']
+    ['Create Course', '/teacher/courses/create']
   ],
   student: [
     ['Overview', '/student'],
-    ['My Courses', '/student/courses'],
-    ['Assignments', '/student/assignments'],
-    ['Grades', '/student/grades']
+    ['My Courses', '/student/courses']
   ],
   admin: [
     ['Overview', '/admin'],

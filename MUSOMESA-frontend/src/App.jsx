@@ -15,14 +15,9 @@ import CreateCourse from './pages/teacher/CreateCourse';
 import EditCourse from './pages/teacher/EditCourse';
 import ManageLessons from './pages/teacher/ManageLessons';
 import CreateLesson from './pages/teacher/CreateLesson';
-import CreateAssignment from './pages/teacher/CreateAssignment';
-import ViewSubmissions from './pages/teacher/ViewSubmissions';
 import StudentDashboard from './pages/student/StudentDashboard';
 import MyCourses from './pages/student/MyCourses';
 import CourseLearning from './pages/student/CourseLearning';
-import Assignments from './pages/student/Assignments';
-import SubmitAssignment from './pages/student/SubmitAssignment';
-import MyGrades from './pages/student/MyGrades';
 import AdminDashboard from './pages/admin/AdminDashboard';
 import ManageUsers from './pages/admin/ManageUsers';
 import ManageCourses from './pages/admin/ManageCourses';
@@ -51,8 +46,6 @@ export default function App() {
               <Route path="courses/:id/edit" element={<EditCourse />} />
               <Route path="courses/:id/lessons" element={<ManageLessons />} />
               <Route path="courses/:id/lessons/create" element={<CreateLesson />} />
-              <Route path="assignments/create" element={<CreateAssignment />} />
-              <Route path="submissions" element={<ViewSubmissions />} />
             </Route>
           </Route>
 
@@ -61,9 +54,6 @@ export default function App() {
               <Route index element={<StudentDashboard />} />
               <Route path="courses" element={<MyCourses />} />
               <Route path="courses/:id/learn" element={<CourseLearning />} />
-              <Route path="assignments" element={<Assignments />} />
-              <Route path="assignments/:id/submit" element={<SubmitAssignment />} />
-              <Route path="grades" element={<MyGrades />} />
             </Route>
           </Route>
 
