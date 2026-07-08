@@ -2,11 +2,10 @@
 
 ## Overview
 
-MU-SO-ME-SA is a web-based Teacher Resource Centre developed to support computer teachers by providing a centralized platform for sharing, managing, and accessing educational resources. The application enables teachers to upload teaching materials, organize them into categories, and collaborate through a secure and user-friendly system.
+MUSOMESA is a web and application based Teacher Resource Centre developed to support computer teachers by providing a centralized platform for sharing, managing, and accessing educational resources. The application enables teachers to upload teaching materials, organize them into categories, and collaborate through a secure and user-friendly system.
 
 The project was developed during the Uganda Christian University (UCU) RECESS program using Agile software development practices.
 
----
 
 ## Objectives
 
@@ -17,9 +16,8 @@ The project was developed during the Uganda Christian University (UCU) RECESS pr
 - Track resource downloads and user activity.
 - Provide administrative tools for managing users and resources.
 
----
 
-## Features
+## Features used
 
 ### User Features
 
@@ -278,6 +276,6 @@ This project was developed for academic purposes as part of the Uganda Christian
 
 ---
 
-## Contact
+##contact
 
 For questions, feedback, or contributions, please contact the project team through the project's GitHub repository.
