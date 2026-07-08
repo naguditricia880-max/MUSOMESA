@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useNavigate } from 'react-router-dom';
 import AlertMessage from '../../components/AlertMessage';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import { useAuth } from '../../context/AuthContext';
@@ -8,6 +8,7 @@ import { enrollInCourse } from '../../services/enrollmentService';
 
 export default function CourseDetails() {
   const { id } = useParams();
+  const navigate = useNavigate();
   const { user } = useAuth();
   const [course, setCourse] = useState(null);
   const [message, setMessage] = useState('');
@@ -36,6 +37,7 @@ export default function CourseDetails() {
   return (
     <main className="page-shell">
       <div className="content-panel">
+        <button className="btn btn-outline-secondary btn-sm mb-3" onClick={() => navigate(-1)}>← Back</button>
         <span className="badge badge-soft mb-2">{course.category_name || 'General'}</span>
         <h1 className="h2">{course.title}</h1>
         <p className="lead">{course.description}</p>

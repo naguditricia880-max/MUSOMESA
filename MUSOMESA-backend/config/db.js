@@ -1,5 +1,6 @@
 const mysql = require('mysql2/promise');
-require('dotenv').config();
+const path = require('path');
+require('dotenv').config({ path: path.resolve(__dirname, '../.env') });
 
 // A connection pool keeps a few database connections ready for reuse.
 // Controllers call db.query(...) instead of opening a new connection each time.

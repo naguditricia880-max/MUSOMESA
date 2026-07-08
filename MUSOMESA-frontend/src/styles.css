@@ -2,7 +2,9 @@
   --musomesa-blue: #2457c5;
   --musomesa-green: #1b8a5a;
   --musomesa-ink: #172033;
-  --musomesa-soft: #f5f7fb;
+  --musomesa-soft: #f0f4ff;
+  --musomesa-light-blue: #f5f9ff;
+  --musomesa-lighter-blue: #eef4ff;
 }
 
 body {
@@ -39,8 +41,8 @@ body {
 }
 
 .sidebar {
-  background: #ffffff;
-  border-right: 1px solid #e6e9f0;
+  background: var(--musomesa-light-blue);
+  border-right: 1px solid #d4e3ff;
   padding: 18px;
 }
 
@@ -63,10 +65,10 @@ body {
 .stat-card,
 .course-card,
 .content-panel {
-  background: #fff;
-  border: 1px solid #e6e9f0;
+  background: var(--musomesa-light-blue);
+  border: 1px solid #d4e3ff;
   border-radius: 8px;
-  box-shadow: 0 8px 20px rgba(23, 32, 51, 0.04);
+  box-shadow: 0 4px 12px rgba(36, 87, 197, 0.08);
 }
 
 .stat-card {
@@ -79,7 +81,8 @@ body {
 }
 
 .content-panel {
-  color: var(--musomesa-blue);
+  color: var(--musomesa-ink);
+  padding: 24px;
 }
 
 .badge-soft {
@@ -98,8 +101,9 @@ body {
 }
 
 .table-responsive {
-  background: #fff;
+  background: var(--musomesa-light-blue);
   border-radius: 8px;
+  border: 1px solid #d4e3ff;
 }
 
 @media (max-width: 840px) {
@@ -109,6 +113,52 @@ body {
 
   .sidebar {
     border-right: 0;
-    border-bottom: 1px solid #e6e9f0;
+    border-bottom: 1px solid #d4e3ff;
   }
+}
+
+/* Additional Light Blue Theme Styling */
+.form-control {
+  background: var(--musomesa-lighter-blue);
+  border: 1px solid #d4e3ff;
+  color: var(--musomesa-ink);
+}
+
+.form-control:focus {
+  background: #fff;
+  border-color: var(--musomesa-blue);
+  box-shadow: 0 0 0 0.2rem rgba(36, 87, 197, 0.15);
+  color: var(--musomesa-ink);
+}
+
+.form-label {
+  color: var(--musomesa-ink);
+  font-weight: 600;
+}
+
+.list-group-item {
+  background: var(--musomesa-light-blue);
+  border: 1px solid #d4e3ff;
+  color: var(--musomesa-ink);
+}
+
+.list-group-item:hover {
+  background: #eef4ff;
+}
+
+/* Hero band remains with original styling */
+.hero-band {
+  background:
+    linear-gradient(rgba(36, 87, 197, 0.85), rgba(36, 87, 197, 0.85)),
+    url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1600&q=80') center/cover;
+  color: #fff;
+  min-height: 420px;
+  display: flex;
+  align-items: center;
+}
+
+.page-shell {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 28px 16px;
 }

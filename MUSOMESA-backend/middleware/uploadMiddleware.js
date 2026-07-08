@@ -2,6 +2,7 @@ const path = require('path');
 const multer = require('multer');
 
 const allowedExtensions = ['.pdf', '.doc', '.docx', '.ppt', '.pptx', '.png', '.jpg', '.jpeg', '.gif', '.txt'];
+const imageExtensions = ['.png', '.jpg', '.jpeg', '.gif'];
 
 function createStorage(folder) {
   return multer.diskStorage({
@@ -24,6 +25,15 @@ function fileFilter(req, file, cb) {
   return cb(null, true);
 }
 
+function profilePictureFilter(req, file, cb) {
+  const extension = path.extname(file.originalname).toLowerCase();
+  if (!imageExtensions.includes(extension)) {
+    return cb(new Error('Only image files are allowed.'));
+  }
+
+  return cb(null, true);
+}
+
 const uploadMaterial = multer({
   storage: createStorage('materials'),
   fileFilter,
@@ -36,7 +46,14 @@ const uploadSubmission = multer({
   limits: { fileSize: 10 * 1024 * 1024 }
 });
 
+const uploadProfilePicture = multer({
+  storage: createStorage('profiles'),
+  fileFilter: profilePictureFilter,
+  limits: { fileSize: 5 * 1024 * 1024 }
+});
+
 module.exports = {
   uploadMaterial,
-  uploadSubmission
+  uploadSubmission,
+  uploadProfilePicture
 };

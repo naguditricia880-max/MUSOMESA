@@ -2,9 +2,9 @@ export default function About() {
   return (
     <main className="page-shell">
       <div className="content-panel">
-        <h1 className="h3">About Musomesa</h1>
+        <h1 className="h3">About 🎓 Musomesa</h1>
         <p>
-          Musomesa is a full-stack eLearning platform for students practicing real application development.
+          🎓 Musomesa is a full-stack eLearning platform for students practicing real application development.
           It keeps the code approachable while demonstrating authentication, role-based dashboards,
           database queries, file uploads, and common course workflows.
         </p>

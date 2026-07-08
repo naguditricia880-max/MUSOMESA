@@ -34,21 +34,29 @@ export default function Login() {
 
   return (
     <main className="page-shell">
-      <div className="content-panel mx-auto" style={{ maxWidth: 480 }}>
-        <h1 className="h3">Login</h1>
-        <AlertMessage type="danger" message={error} />
-        <form onSubmit={handleSubmit}>
-          <div className="mb-3">
-            <label className="form-label">Email</label>
-            <input className="form-control" type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} required />
-          </div>
-          <div className="mb-3">
-            <label className="form-label">Password</label>
-            <input className="form-control" type="password" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} required />
-          </div>
-          <button className="btn btn-primary w-100" disabled={submitting}>{submitting ? 'Signing in...' : 'Login'}</button>
-        </form>
-        <p className="mt-3 mb-0 text-center">New here? <Link to="/register">Create an account</Link></p>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 40, alignItems: 'center', minHeight: '80vh' }}>
+        <div style={{ textAlign: 'center', padding: '40px 20px', backgroundColor: '#fff', borderRadius: '8px' }}>
+          <div style={{ fontSize: 120, marginBottom: 20 }}>🎓</div>
+          <h1 className="h1" style={{ marginBottom: 12, fontWeight: 800 }}>MUSOMESA</h1>
+          <p style={{ fontSize: 18, fontStyle: 'italic', color: '#666', margin: 0 }}>Empowering Teachers</p>
+        </div>
+        
+        <div className="content-panel" style={{ padding: 40 }}>
+          <h2 className="h3" style={{ marginBottom: 30 }}>Login</h2>
+          <AlertMessage type="danger" message={error} />
+          <form onSubmit={handleSubmit}>
+            <div className="mb-3">
+              <label className="form-label">Email</label>
+              <input className="form-control" type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} required />
+            </div>
+            <div className="mb-3">
+              <label className="form-label">Password</label>
+              <input className="form-control" type="password" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} required />
+            </div>
+            <button className="btn btn-primary w-100" disabled={submitting}>{submitting ? 'Signing in...' : 'Login'}</button>
+          </form>
+          <p className="mt-3 mb-0 text-center">New here? <Link to="/register">Create an account</Link></p>
+        </div>
       </div>
     </main>
   );

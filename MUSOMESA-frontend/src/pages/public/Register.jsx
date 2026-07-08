@@ -26,9 +26,14 @@ export default function Register() {
   }
 
   return (
-    <main className="page-shell">
-      <div className="content-panel mx-auto" style={{ maxWidth: 560 }}>
-        <h1 className="h3">Create account</h1>
+    <main className="page-shell" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '40px', alignItems: 'center', minHeight: '80vh' }}>
+      <div style={{ textAlign: 'center', padding: '40px', backgroundColor: '#fff', borderRadius: '8px' }}>
+        <div style={{ fontSize: '120px', marginBottom: '24px' }}>🎓</div>
+        <h1 style={{ fontSize: '32px', fontWeight: '700', color: 'var(--musomesa-ink)', marginBottom: '8px' }}>MUSOMESA</h1>
+        <p style={{ fontSize: '14px', fontStyle: 'italic', color: '#667085' }}>Empowering Teachers</p>
+      </div>
+      <div className="content-panel">
+        <h2 className="h3">Create account</h2>
         <AlertMessage type="danger" message={error} />
         <form onSubmit={handleSubmit}>
           <div className="row g-3">

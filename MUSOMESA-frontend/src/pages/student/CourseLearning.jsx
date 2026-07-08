@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import AlertMessage from '../../components/AlertMessage';
 import LessonList from '../../components/LessonList';
 import LoadingSpinner from '../../components/LoadingSpinner';
@@ -9,6 +9,7 @@ import { getLessonsByCourse } from '../../services/lessonService';
 
 export default function CourseLearning() {
   const { id } = useParams();
+  const navigate = useNavigate();
   const [course, setCourse] = useState(null);
   const [lessons, setLessons] = useState([]);
   const [enrollment, setEnrollment] = useState(null);
@@ -39,6 +40,7 @@ export default function CourseLearning() {
 
   return (
     <>
+      <button className="btn btn-outline-secondary btn-sm mb-3" onClick={() => navigate('/student/courses')}>← Back to courses</button>
       <h1 className="h3">{course?.title}</h1>
       <p className="text-muted">{course?.description}</p>
       <AlertMessage type="success" message={message} />

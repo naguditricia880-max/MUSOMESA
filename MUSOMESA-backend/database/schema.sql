@@ -10,6 +10,7 @@ CREATE TABLE users (
   password VARCHAR(255) NOT NULL,
   role ENUM('admin', 'teacher', 'student') NOT NULL DEFAULT 'student',
   status ENUM('active', 'inactive') NOT NULL DEFAULT 'active',
+  profile_picture VARCHAR(255),
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );

@@ -19,9 +19,9 @@ export default function Home() {
       <section className="hero-band">
         <div className="container">
           <div className="col-lg-7">
-            <span className="badge text-bg-light mb-3">Student learning platform</span>
-            <h1 className="display-4 fw-bold">Musomesa</h1>
-            <p className="lead">Create courses, study lessons, submit assignments, and track progress in one clear Musomesa learning experience.</p>
+            <span className="badge text-bg-light mb-3">Teacher resource centre</span>
+            <h1 className="display-4 fw-bold">🎓 Musomesa</h1>
+            <p className="lead">An environment for teachers where they can upload and download resources.</p>
             <div className="d-flex gap-2">
               <Link className="btn btn-light" to="/courses">Browse courses</Link>
               <Link className="btn btn-outline-light" to="/register">Create account</Link>
