@@ -5,12 +5,30 @@
   --musomesa-soft: #f0f4ff;
   --musomesa-light-blue: #f5f9ff;
   --musomesa-lighter-blue: #eef4ff;
+  --musomesa-text: #172033;
+  --musomesa-bg: #f0f4ff;
+  --musomesa-card-bg: #f5f9ff;
+  --musomesa-border: #d4e3ff;
+  --musomesa-nav-bg: #fff;
+  --musomesa-sidebar-bg: #f5f9ff;
+  --musomesa-form-bg: #eef4ff;
+}
+
+[data-theme="dark"] {
+  --musomesa-text: #e0e6ff;
+  --musomesa-bg: #0f1419;
+  --musomesa-card-bg: #1a202c;
+  --musomesa-border: #2d3748;
+  --musomesa-nav-bg: #1a202c;
+  --musomesa-sidebar-bg: #161b22;
+  --musomesa-form-bg: #202933;
 }
 
 body {
   margin: 0;
-  color: var(--musomesa-ink);
-  background: var(--musomesa-soft);
+  color: var(--musomesa-text);
+  background: var(--musomesa-bg);
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .navbar-brand {
@@ -41,34 +59,37 @@ body {
 }
 
 .sidebar {
-  background: var(--musomesa-light-blue);
-  border-right: 1px solid #d4e3ff;
+  background: var(--musomesa-sidebar-bg);
+  border-right: 1px solid var(--musomesa-border);
   padding: 18px;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
 .sidebar a {
-  color: #263247;
+  color: var(--musomesa-text);
   border-radius: 8px;
   display: block;
   font-weight: 600;
   margin-bottom: 6px;
   padding: 10px 12px;
   text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .sidebar a.active,
 .sidebar a:hover {
-  background: #eaf1ff;
+  background: var(--musomesa-form-bg);
   color: var(--musomesa-blue);
 }
 
 .stat-card,
 .course-card,
 .content-panel {
-  background: var(--musomesa-light-blue);
-  border: 1px solid #d4e3ff;
+  background: var(--musomesa-card-bg);
+  border: 1px solid var(--musomesa-border);
   border-radius: 8px;
   box-shadow: 0 4px 12px rgba(36, 87, 197, 0.08);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
 .stat-card {
@@ -81,7 +102,7 @@ body {
 }
 
 .content-panel {
-  color: var(--musomesa-ink);
+  color: var(--musomesa-text);
   padding: 24px;
 }
 
@@ -101,9 +122,10 @@ body {
 }
 
 .table-responsive {
-  background: var(--musomesa-light-blue);
+  background: var(--musomesa-card-bg);
   border-radius: 8px;
-  border: 1px solid #d4e3ff;
+  border: 1px solid var(--musomesa-border);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
 @media (max-width: 840px) {
@@ -119,31 +141,34 @@ body {
 
 /* Additional Light Blue Theme Styling */
 .form-control {
-  background: var(--musomesa-lighter-blue);
-  border: 1px solid #d4e3ff;
-  color: var(--musomesa-ink);
+  background: var(--musomesa-form-bg);
+  border: 1px solid var(--musomesa-border);
+  color: var(--musomesa-text);
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
 }
 
 .form-control:focus {
-  background: #fff;
+  background: var(--musomesa-card-bg);
   border-color: var(--musomesa-blue);
   box-shadow: 0 0 0 0.2rem rgba(36, 87, 197, 0.15);
-  color: var(--musomesa-ink);
+  color: var(--musomesa-text);
 }
 
 .form-label {
-  color: var(--musomesa-ink);
+  color: var(--musomesa-text);
   font-weight: 600;
+  transition: color 0.3s ease;
 }
 
 .list-group-item {
-  background: var(--musomesa-light-blue);
-  border: 1px solid #d4e3ff;
-  color: var(--musomesa-ink);
+  background: var(--musomesa-card-bg);
+  border: 1px solid var(--musomesa-border);
+  color: var(--musomesa-text);
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
 }
 
 .list-group-item:hover {
-  background: #eef4ff;
+  background: var(--musomesa-form-bg);
 }
 
 /* Hero band remains with original styling */
@@ -157,8 +182,60 @@ body {
   align-items: center;
 }
 
-.page-shell {
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 28px 16px;
+/* Table styling for dark mode */
+[data-theme="dark"] .table {
+  color: var(--musomesa-text);
+}
+
+[data-theme="dark"] .table thead th {
+  background-color: var(--musomesa-form-bg);
+  border-color: var(--musomesa-border);
+  color: var(--musomesa-text);
+}
+
+[data-theme="dark"] .table tbody tr {
+  border-color: var(--musomesa-border);
+}
+
+[data-theme="dark"] .table tbody tr:hover {
+  background-color: var(--musomesa-form-bg);
+}
+
+[data-theme="dark"] .table td {
+  border-color: var(--musomesa-border);
+}
+
+/* Modal styling for dark mode */
+[data-theme="dark"] .modal-content {
+  background-color: var(--musomesa-card-bg);
+  border-color: var(--musomesa-border);
+}
+
+[data-theme="dark"] .modal-header {
+  border-bottom-color: var(--musomesa-border);
+  color: var(--musomesa-text);
+}
+
+[data-theme="dark"] .modal-body {
+  color: var(--musomesa-text);
+}
+
+[data-theme="dark"] .modal-footer {
+  border-top-color: var(--musomesa-border);
+}
+
+[data-theme="dark"] .close {
+  color: var(--musomesa-text);
+}
+
+/* Alert and badge styling for dark mode */
+[data-theme="dark"] .alert {
+  background-color: var(--musomesa-form-bg);
+  border-color: var(--musomesa-border);
+  color: var(--musomesa-text);
+}
+
+[data-theme="dark"] .badge {
+  background-color: var(--musomesa-form-bg);
+  color: var(--musomesa-text);
 }

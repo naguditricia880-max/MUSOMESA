@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import ThemeToggle from './ThemeToggle';
 
 function dashboardPath(role) {
   if (role === 'admin') return '/admin';
@@ -52,6 +53,7 @@ export default function Navbar() {
               {user && <NavLink className="nav-link" to={dashboardPath(user.role)} style={{ fontWeight: 500 }}>📊 Dashboard</NavLink>}
               
               <div className="ms-auto d-flex align-items-center gap-3">
+                <ThemeToggle />
                 {user ? (
                   <>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
