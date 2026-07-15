@@ -206,6 +206,7 @@ export default function Navbar() {
 
             {/* Bottom Section */}
             <div style={{ padding: '20px', borderTop: '1px solid #e6e9f0', display: 'flex', flexDirection: 'column', gap: 12 }}>
+              <ThemeToggle style={{ width: '100%', justifyContent: 'center' }} />
               {user ? (
                 <>
                   <div style={{ padding: '12px 16px', background: '#f5f7fb', borderRadius: 8, marginBottom: 8 }}>
