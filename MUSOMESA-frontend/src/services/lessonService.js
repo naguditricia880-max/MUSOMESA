@@ -4,6 +4,10 @@ export function getLessonsByCourse(courseId) {
   return api.get(`/lessons/course/${courseId}`);
 }
 
+export function getLesson(id) {
+  return api.get(`/lessons/${id}`);
+}
+
 export function createLesson(data) {
   return api.post('/lessons', data);
 }
