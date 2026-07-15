@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import ProfilePictureUpload from '../../components/ProfilePictureUpload';
+import TimeBasedGreeting from '../../components/TimeBasedGreeting';
 import { getMyCourses } from '../../services/enrollmentService';
 import { getMySubmissions } from '../../services/submissionService';
 
@@ -34,6 +35,7 @@ export default function StudentDashboard() {
 
   return (
     <>
+      <TimeBasedGreeting />
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 32 }}>
         <div>
           <h1 className="h2" style={{ marginBottom: 8, fontWeight: 800 }}>🎓 Student Dashboard</h1>

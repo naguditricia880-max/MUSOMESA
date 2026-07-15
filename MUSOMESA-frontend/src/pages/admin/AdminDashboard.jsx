@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import ProfilePictureUpload from '../../components/ProfilePictureUpload';
+import TimeBasedGreeting from '../../components/TimeBasedGreeting';
 import { getStats } from '../../services/adminService';
 
 export default function AdminDashboard() {
@@ -22,6 +23,7 @@ export default function AdminDashboard() {
 
   return (
     <>
+      <TimeBasedGreeting />
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 32 }}>
         <div>
           <h1 className="h2" style={{ marginBottom: 8, fontWeight: 800 }}>🎓 Admin Dashboard</h1>
