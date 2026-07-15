@@ -15,13 +15,13 @@
 }
 
 [data-theme="dark"] {
-  --musomesa-text: #e0e6ff;
-  --musomesa-bg: #0f1419;
-  --musomesa-card-bg: #1a202c;
-  --musomesa-border: #2d3748;
-  --musomesa-nav-bg: #1a202c;
-  --musomesa-sidebar-bg: #161b22;
-  --musomesa-form-bg: #202933;
+  --musomesa-text: #f0f4ff;
+  --musomesa-bg: #1a1f2e;
+  --musomesa-card-bg: #252d3d;
+  --musomesa-border: #3d4556;
+  --musomesa-nav-bg: #252d3d;
+  --musomesa-sidebar-bg: #1f2635;
+  --musomesa-form-bg: #2d3749;
 }
 
 body {
@@ -135,7 +135,7 @@ body {
 
   .sidebar {
     border-right: 0;
-    border-bottom: 1px solid #d4e3ff;
+    border-bottom: 1px solid var(--musomesa-border);
   }
 }
 
