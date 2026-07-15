@@ -16,11 +16,16 @@ export default function LessonList({ lessons }) {
           <p className="mb-2 text-muted">{lesson.content}</p>
           {lesson.materials?.length > 0 && (
             <div className="d-flex flex-wrap gap-2">
-              {lesson.materials.map((material) => (
-                <a className="btn btn-outline-secondary btn-sm" href={`${uploadsBaseUrl}/${material.file_path}`} key={material.id} target="_blank" rel="noreferrer">
-                  Download {material.file_name}
-                </a>
-              ))}
+              {lesson.materials.map((material) => {
+                const linkUrl = material.file_path && material.file_path.startsWith('http')
+                  ? material.file_path
+                  : `${uploadsBaseUrl}/${material.file_path}`;
+                return (
+                  <a className="btn btn-outline-secondary btn-sm" href={linkUrl} key={material.id} target="_blank" rel="noreferrer">
+                    Download {material.file_name}
+                  </a>
+                );
+              })}
             </div>
           )}
         </div>
