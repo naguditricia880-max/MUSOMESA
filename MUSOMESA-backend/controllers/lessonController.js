@@ -22,11 +22,14 @@ async function canAccessCourse(user, course) {
   return false;
 }
 
+const { getStoredPath } = require('../utils/storageHelper');
+
 async function insertMaterials(lessonId, files = []) {
   for (const file of files) {
+    const storedPath = getStoredPath(file);
     await db.query(
       'INSERT INTO lesson_materials (lesson_id, file_name, file_path, file_type) VALUES (?, ?, ?, ?)',
-      [lessonId, file.originalname, file.path, path.extname(file.originalname).replace('.', '')]
+      [lessonId, file.originalname, storedPath, path.extname(file.originalname).replace('.', '')]
     );
   }
 }
