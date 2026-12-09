@@ -1,22 +1,21 @@
 USE musomesa_db;
 
--- All sample users use the password: Password123!
--- Replace the hash only if you choose a different default password.
-SET @password_hash = '$2b$10$BfToyXvaxlWouNXenDzBf.Usq8zWDvZx0xLYYtUKwT3LO.N56crXy';
+-- Seed accounts are disabled until an administrator assigns unique passwords.
+SET @password_hash = 'DISABLED_SEED_ACCOUNT';
 
-INSERT INTO users (id, full_name, email, phone, password, role) VALUES
-(1, 'Admin User', 'admin@musomesa.test', '+256700000001', @password_hash, 'admin'),
-(2, 'Grace Namatovu', 'grace.teacher@musomesa.test', '+256700000002', @password_hash, 'teacher'),
-(3, 'Daniel Okello', 'daniel.teacher@musomesa.test', '+256700000003', @password_hash, 'teacher'),
-(4, 'Amina Kato', 'amina.teacher@musomesa.test', '+256700000004', @password_hash, 'teacher'),
-(5, 'Brian Ssemanda', 'brian.student@musomesa.test', '+256700000005', @password_hash, 'student'),
-(6, 'Claire Atim', 'claire.student@musomesa.test', '+256700000006', @password_hash, 'student'),
-(7, 'David Mugisha', 'david.student@musomesa.test', '+256700000007', @password_hash, 'student'),
-(8, 'Esther Nakayiza', 'esther.student@musomesa.test', '+256700000008', @password_hash, 'student'),
-(9, 'Faith Namugerwa', 'faith.student@musomesa.test', '+256700000009', @password_hash, 'student'),
-(10, 'Isaac Ocen', 'isaac.student@musomesa.test', '+256700000010', @password_hash, 'student'),
-(11, 'Joan Akello', 'joan.student@musomesa.test', '+256700000011', @password_hash, 'student'),
-(12, 'Peter Waiswa', 'peter.student@musomesa.test', '+256700000012', @password_hash, 'student');
+INSERT INTO users (id, full_name, email, phone, password, role, status) VALUES
+(1, 'Admin User', 'admin@musomesa.test', '+256700000001', @password_hash, 'admin', 'inactive'),
+(2, 'Grace Namatovu', 'grace.teacher@musomesa.test', '+256700000002', @password_hash, 'teacher', 'inactive'),
+(3, 'Daniel Okello', 'daniel.teacher@musomesa.test', '+256700000003', @password_hash, 'teacher', 'inactive'),
+(4, 'Amina Kato', 'amina.teacher@musomesa.test', '+256700000004', @password_hash, 'teacher', 'inactive'),
+(5, 'Brian Ssemanda', 'brian.student@musomesa.test', '+256700000005', @password_hash, 'student', 'inactive'),
+(6, 'Claire Atim', 'claire.student@musomesa.test', '+256700000006', @password_hash, 'student', 'inactive'),
+(7, 'David Mugisha', 'david.student@musomesa.test', '+256700000007', @password_hash, 'student', 'inactive'),
+(8, 'Esther Nakayiza', 'esther.student@musomesa.test', '+256700000008', @password_hash, 'student', 'inactive'),
+(9, 'Faith Namugerwa', 'faith.student@musomesa.test', '+256700000009', @password_hash, 'student', 'inactive'),
+(10, 'Isaac Ocen', 'isaac.student@musomesa.test', '+256700000010', @password_hash, 'student', 'inactive'),
+(11, 'Joan Akello', 'joan.student@musomesa.test', '+256700000011', @password_hash, 'student', 'inactive'),
+(12, 'Peter Waiswa', 'peter.student@musomesa.test', '+256700000012', @password_hash, 'student', 'inactive');
 
 INSERT INTO course_categories (id, name, description) VALUES
 (1, 'Web Development', 'Frontend and backend web application development.'),

@@ -134,19 +134,9 @@ Expected response:
 {"message":"MUSOMESA API is running."}
 ```
 
-## Default Login Accounts
+## Seeded Accounts
 
-All seeded users use this password:
-
-```text
-Password123!
-```
-
-| Role | Email |
-| --- | --- |
-| Admin | `admin@musomesa.test` |
-| Teacher | `grace.teacher@musomesa.test` |
-| Student | `brian.student@musomesa.test` |
+The sample accounts in `database/seed.sql` are inactive and have no usable password. Before activating any seeded account, replace its password value with a unique bcrypt hash generated for that account. Never enable seeded accounts with a shared or documented password. New students and teachers can register through the API.
 
 ## How to See the Data
 
@@ -223,13 +213,7 @@ Public course data:
 curl http://localhost:5000/api/courses
 ```
 
-Login and copy the token:
-
-```bash
-curl -X POST http://localhost:5000/api/auth/login \
-  -H "Content-Type: application/json" \
-  -d '{"email":"admin@musomesa.test","password":"Password123!"}'
-```
+Authenticate with an account you have registered or securely provisioned. Seeded accounts are inactive and cannot be used to log in until unique credentials have been assigned.
 
 Use the token for protected routes:
 

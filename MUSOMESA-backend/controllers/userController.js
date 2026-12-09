@@ -1,4 +1,5 @@
 const db = require('../config/db');
+const { getStoredPath } = require('../utils/storageHelper');
 
 async function getProfile(req, res) {
   try {
@@ -51,7 +52,7 @@ async function uploadProfilePicture(req, res) {
       return res.status(400).json({ message: 'No file uploaded.' });
     }
 
-    const profilePicturePath = `profiles/${req.file.filename}`;
+    const profilePicturePath = getStoredPath(req.file);
     
     try {
       await db.query('UPDATE users SET profile_picture = ? WHERE id = ?', [profilePicturePath, req.user.id]);

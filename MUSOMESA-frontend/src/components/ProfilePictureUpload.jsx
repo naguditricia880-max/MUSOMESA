@@ -1,7 +1,7 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import AlertMessage from './AlertMessage';
-import { uploadProfilePicture, getProfilePictureUrl } from '../services/userService';
+import { getProfilePicture, uploadProfilePicture } from '../services/userService';
 
 export default function ProfilePictureUpload({ onSuccess }) {
   const { user } = useAuth();
@@ -9,8 +9,32 @@ export default function ProfilePictureUpload({ onSuccess }) {
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
+  const [profilePictureUrl, setProfilePictureUrl] = useState(null);
 
-  const profilePictureUrl = user?.profile_picture ? getProfilePictureUrl(user.profile_picture) : null;
+  useEffect(() => {
+    let objectUrl;
+    let cancelled = false;
+
+    if (user?.profile_picture) {
+      getProfilePicture()
+        .then((response) => {
+          if (!cancelled) {
+            objectUrl = URL.createObjectURL(response.data);
+            setProfilePictureUrl(objectUrl);
+          }
+        })
+        .catch(() => {
+          if (!cancelled) setProfilePictureUrl(null);
+        });
+    } else {
+      setProfilePictureUrl(null);
+    }
+
+    return () => {
+      cancelled = true;
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    };
+  }, [user?.profile_picture]);
 
   async function handleFileSelect(event) {
     const file = event.target.files[0];

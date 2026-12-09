@@ -1,4 +1,4 @@
-import api, { uploadsBaseUrl } from './api';
+import api from './api';
 
 export function getProfile() {
   return api.get('/users/profile');
@@ -14,7 +14,6 @@ export function updateProfile(data) {
   return api.put('/users/profile', data);
 }
 
-export function getProfilePictureUrl(profilePicture) {
-  if (!profilePicture) return null;
-  return `${uploadsBaseUrl}/${profilePicture}`;
+export function getProfilePicture() {
+  return api.get('/files/profile', { responseType: 'blob' });
 }

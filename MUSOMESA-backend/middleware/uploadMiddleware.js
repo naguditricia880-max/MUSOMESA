@@ -4,6 +4,15 @@ const multer = require('multer');
 const allowedExtensions = ['.pdf', '.doc', '.docx', '.ppt', '.pptx', '.png', '.jpg', '.jpeg', '.gif', '.txt'];
 const imageExtensions = ['.png', '.jpg', '.jpeg', '.gif'];
 
+function safeFileName(originalName) {
+  const baseName = path.basename(originalName).normalize('NFKC').toLowerCase();
+  const extension = path.extname(baseName);
+  const name = path.basename(baseName, extension)
+    .replace(/[^a-z0-9_-]+/g, '-')
+    .replace(/^-+|-+$/g, '') || 'upload';
+  return `${Date.now()}-${name}${extension}`;
+}
+
 // If USE_S3 is set to 'true', uploads go to S3. Otherwise local disk storage is used.
 const useS3 = process.env.USE_S3 === 'true';
 
@@ -19,32 +28,25 @@ if (useS3) {
     region: process.env.AWS_REGION
   });
 
-  function s3Key(folder, originalName) {
-    const safeOriginalName = originalName.replace(/\s+/g, '-').toLowerCase();
-    return `${folder}/${Date.now()}-${safeOriginalName}`;
-  }
-
-  s3Storage = (folder, acl = 'private') => multerS3({
+  s3Storage = (folder) => multerS3({
     s3,
     bucket: process.env.S3_BUCKET_NAME,
-    acl,
     contentType: multerS3.AUTO_CONTENT_TYPE,
     key(req, file, cb) {
-      cb(null, s3Key(folder, file.originalname));
+      cb(null, `${folder}/${safeFileName(file.originalname)}`);
     }
   });
 }
 
 function createStorage(folder) {
-  if (useS3) return s3Storage(folder, 'public-read');
+  if (useS3) return s3Storage(folder);
 
   return multer.diskStorage({
     destination(req, file, cb) {
       cb(null, path.join(__dirname, '..', 'uploads', folder));
     },
     filename(req, file, cb) {
-      const safeOriginalName = file.originalname.replace(/\s+/g, '-').toLowerCase();
-      cb(null, `${Date.now()}-${safeOriginalName}`);
+      cb(null, safeFileName(file.originalname));
     }
   });
 }
